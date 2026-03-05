@@ -1,4 +1,156 @@
 /* JF Girard Paysagiste — style.css */
+
+/* ============================
+   NAV DROPDOWN
+   ============================ */
+.nav__item { position: relative; }
+
+.nav__dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.14);
+  min-width: 220px;
+  padding: 8px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  z-index: 200;
+  list-style: none;
+}
+.nav__item--dropdown:hover .nav__dropdown,
+.nav__item--dropdown:focus-within .nav__dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nav__dropdown li a {
+  display: block;
+  padding: 10px 20px;
+  font-size: .88rem;
+  font-weight: 500;
+  color: #4b5563;
+  transition: background .15s, color .15s;
+}
+.nav__dropdown li a:hover { background: #f0faf0; color: #2e9151; }
+
+/* Scrolled state */
+.header.scrolled .nav__link--has-dropdown { color: #4b5563; }
+
+/* ============================
+   SERVICE CARD LINK
+   ============================ */
+.service-card--link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.service-card--link:hover { transform: translateY(-4px); box-shadow: 0 4px 20px rgba(0,0,0,.10); border-color: #dcf0dc; }
+.service-card__cta {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: #2e9151;
+}
+
+/* ============================
+   SECTEURS SECTION
+   ============================ */
+.secteurs { background: #fff; }
+
+.secteurs__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.secteur-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 20px;
+  border: 1.5px solid #e8e8e6;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: all .25s ease;
+  gap: 6px;
+}
+.secteur-card:hover { border-color: #2e9151; background: #f0faf0; transform: translateY(-2px); }
+.secteur-card--primary { border-color: #2e9151; background: #f0faf0; }
+.secteur-card__icon { font-size: 1.4rem; margin-bottom: 4px; }
+.secteur-card strong { font-size: .95rem; font-weight: 700; color: #0f1c14; }
+.secteur-card span { font-size: .78rem; color: #9ca3af; }
+
+.btn--urgence {
+  display: inline-block;
+  padding: 14px 32px;
+  background: #c0392b;
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: .95rem;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.btn--urgence:hover { background: #a93226; transform: translateY(-1px); }
+
+/* ============================
+   BLOG PREVIEW SECTION
+   ============================ */
+.blog__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.blog-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+
+.blog-card__img {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+.blog-card__body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+.blog-card__cat {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #2e9151;
+  margin-bottom: 8px;
+}
+.blog-card h3 { font-size: 1rem; font-weight: 700; color: #0f1c14; margin-bottom: 8px; line-height: 1.35; }
+.blog-card p { font-size: .85rem; color: #4b5563; flex: 1; }
+.blog-card__link { margin-top: 16px; font-size: .83rem; font-weight: 600; color: #2e9151; }
+
+/* Responsive additions */
+@media (max-width: 768px) {
+  .secteurs__grid { grid-template-columns: repeat(2, 1fr); }
+  .blog__grid { grid-template-columns: 1fr; }
+  .nav__dropdown { position: static; box-shadow: none; opacity: 1; visibility: visible; transform: none; background: #f5f5f4; border-radius: 6px; }
+}
+@media (max-width: 480px) {
+  .secteurs__grid { grid-template-columns: 1fr 1fr; }
+}
 /* ============================
    ROOT & RESET
    ============================ */
